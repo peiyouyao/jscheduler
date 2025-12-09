@@ -1,12 +1,12 @@
-package main;
+package main.scheduler;
 
 import java.util.List;
 
 public interface Scheduler {
-    List<Process> schedule();
+    List<Proc> schedule();
     
     static String gantt(Scheduler scheduler) {
-        List<Process> scheduleSeq = scheduler.schedule();
+        List<Proc> scheduleSeq = scheduler.schedule();
         StringBuilder sb = new StringBuilder();
         int start = 0;
         int currentPid = (scheduleSeq.get(0) == null ? -1 : scheduleSeq.get(0).pid);
@@ -22,7 +22,7 @@ public interface Scheduler {
     }
 
     static String timeSeq(Scheduler scheduler) {
-        List<Process> scheduleSeq = scheduler.schedule();
+        List<Proc> scheduleSeq = scheduler.schedule();
         StringBuilder sb = new StringBuilder();
         for (int t = 0; t < scheduleSeq.size(); t++) {
             sb.append(String.format("t=%d, pid:%d\n", t, scheduleSeq.get(t) == null ? -1 : scheduleSeq.get(t).pid));

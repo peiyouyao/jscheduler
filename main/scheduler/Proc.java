@@ -1,11 +1,11 @@
-package main;
+package main.scheduler;
 
-public class Process {
+public class Proc {
     public int pid;
     public int arriveTime;
     public int burstTime;
     public int remainTime;
-    public Process(int pid, int arriveTime, int burstTime) {
+    public Proc(int pid, int arriveTime, int burstTime) {
         this.pid = pid;
         this.arriveTime = arriveTime;
         this.burstTime = burstTime;

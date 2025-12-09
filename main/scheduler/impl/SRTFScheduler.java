@@ -1,22 +1,20 @@
-package main.impl;
+package main.scheduler.impl;
 
 import java.util.*;
-import main.Scheduler;
-import main.Process;
+import main.scheduler.*;
 
 public class SRTFScheduler implements Scheduler {
-    private List<Process> scheduleSeq=new ArrayList<>();
-    private Queue<Process> processQueue=new ArrayDeque<>();
-    private Queue<Process> readyQueue=new PriorityQueue<>((p1, p2) -> p1.remainTime == p2.remainTime ? p1.pid - p2.pid : p1.remainTime - p2.remainTime);
+    private List<Proc> scheduleSeq=new ArrayList<>();
+    private Queue<Proc> processQueue=new ArrayDeque<>();
+    private Queue<Proc> readyQueue=new PriorityQueue<>((p1, p2) -> p1.remainTime == p2.remainTime ? p1.pid - p2.pid : p1.remainTime - p2.remainTime);
     private int t;
-    private Process workingProcess = null;
+    private Proc workingProcess = null;
     private void working() {
         if (workingProcess == null || workingProcess.remainTime == 0) {
             workingProcess = readyQueue.poll();
         }
         if (workingProcess == null) return;
         if (!readyQueue.isEmpty() && workingProcess.remainTime > readyQueue.peek().remainTime) { // Preemptive
-            System.out.println("t="+t+", process "+workingProcess.pid+" preempted by process "+readyQueue.peek().pid);
             readyQueue.offer(workingProcess);
             workingProcess = readyQueue.poll();
         }
@@ -26,15 +24,15 @@ public class SRTFScheduler implements Scheduler {
         return !(workingProcess == null && processQueue.isEmpty() && readyQueue.isEmpty());
     }
 
-    public SRTFScheduler(Process[] processes) {
-        Arrays.sort(processes, (p1, p2) -> p1.arriveTime == p2.arriveTime ? p1.pid - p2.pid : p1.arriveTime - p2.arriveTime);
-        for (Process p : processes) {
+    public SRTFScheduler(Proc[] processArr) {
+        Arrays.sort(processArr, (p1, p2) -> p1.arriveTime == p2.arriveTime ? p1.pid - p2.pid : p1.arriveTime - p2.arriveTime);
+        for (Proc p : processArr) {
             processQueue.offer(p);
         }
     }
     
     @Override
-    public List<Process> schedule(){
+    public List<Proc> schedule(){
         if (!scheduleSeq.isEmpty()) return scheduleSeq;
         while (hasNext()){
             while (!processQueue.isEmpty() && t == processQueue.peek().arriveTime) {
@@ -42,7 +40,7 @@ public class SRTFScheduler implements Scheduler {
             }
             working();
             scheduleSeq.add(workingProcess);
-            t++;
+            t ++;
         }
         return scheduleSeq;
     }
